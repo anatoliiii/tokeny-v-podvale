@@ -6,4 +6,4 @@
 
 ## Деплой
 
-Статика (React, single-file build) деплоится на GitHub Pages через `.github/workflows/deploy.yml`: каждый пуш в `main` — автодеплой.
+Статика (React, single-file build) деплоится на GitHub Pages через `.github/workflows/deploy.yml`: каждый пуш в `master` — автодеплой.

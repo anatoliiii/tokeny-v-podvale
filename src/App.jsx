@@ -6,13 +6,20 @@ import About from './components/About.jsx'
 import Posts from './components/Posts.jsx'
 import Subscribe from './components/Subscribe.jsx'
 import Article from './components/Article.jsx'
+import ArticleQwen4 from './components/ArticleQwen4.jsx'
+import Glossary from './components/Glossary.jsx'
 import Footer from './components/Footer.jsx'
 
 export default function App() {
   const [view, setView] = useState('home')
 
-  const openPost = () => {
-    setView('post1')
+  const openPost = (id) => {
+    setView(id)
+    window.scrollTo(0, 0)
+  }
+
+  const openGlossary = () => {
+    setView('glossary')
     window.scrollTo(0, 0)
   }
 
@@ -31,8 +38,28 @@ export default function App() {
   if (view === 'post1') {
     return (
       <>
-        <TopBar onNav={goHome} />
+        <TopBar onNav={goHome} onGlossary={openGlossary} />
         <Article onBack={() => goHome('#posts')} />
+        <Footer />
+      </>
+    )
+  }
+
+  if (view === 'post2') {
+    return (
+      <>
+        <TopBar onNav={goHome} onGlossary={openGlossary} />
+        <ArticleQwen4 onBack={() => goHome('#posts')} onGlossary={openGlossary} />
+        <Footer />
+      </>
+    )
+  }
+
+  if (view === 'glossary') {
+    return (
+      <>
+        <TopBar onNav={goHome} onGlossary={openGlossary} />
+        <Glossary onBack={() => goHome()} />
         <Footer />
       </>
     )
@@ -40,11 +67,11 @@ export default function App() {
 
   return (
     <>
-      <TopBar />
-      <Hero onOpenPost={openPost} />
+      <TopBar onGlossary={openGlossary} />
+      <Hero onOpenPost={() => openPost('post1')} />
       <Lab />
       <About />
-      <Posts onOpenPost={openPost} />
+      <Posts onOpenPost={() => openPost('post1')} onOpenPost2={() => openPost('post2')} />
       <Subscribe />
       <Footer />
     </>

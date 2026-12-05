@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
-import { POSTS, PUBLISHED_POST, RUBRICS, rubricLabel } from '../data/posts.js'
+import { POSTS, PUBLISHED_POST, PUBLISHED_POST_2, RUBRICS, rubricLabel } from '../data/posts.js'
 
-export default function Posts({ onOpenPost }) {
+export default function Posts({ onOpenPost, onOpenPost2 }) {
   const [filter, setFilter] = useState('all')
   const counts = useMemo(() => {
     const c = { all: POSTS.length }
@@ -14,7 +14,7 @@ export default function Posts({ onOpenPost }) {
     <section className="wrap" id="posts">
       <div className="sec-head">
         <h2>Посты</h2>
-        <span className="sec-note">{'// опубликовано: 1 · в плане ещё 15 — план ниже'}</span>
+        <span className="sec-note">{'// опубликовано: 2 · в плане ещё 15 — план ниже'}</span>
       </div>
 
       <div className="posts" style={{ marginBottom: 26 }}>
@@ -31,6 +31,22 @@ export default function Posts({ onOpenPost }) {
               <span className="tag rub-grabli">{PUBLISHED_POST.rubricLabel}</span>
               <span className="status pub">● {PUBLISHED_POST.statusLabel}</span>
               <button className="read-more" type="button" onClick={onOpenPost}>Читать →</button>
+            </div>
+          </div>
+        </article>
+        <article className="post">
+          <div className="post-num">02</div>
+          <div>
+            <h3>
+              <button className="post-link" type="button" onClick={onOpenPost2}>
+                {PUBLISHED_POST_2.title}
+              </button>
+            </h3>
+            <p>{PUBLISHED_POST_2.desc}</p>
+            <div className="post-meta">
+              <span className="tag rub-zamereno">{PUBLISHED_POST_2.rubricLabel}</span>
+              <span className="status pub">● {PUBLISHED_POST_2.statusLabel}</span>
+              <button className="read-more" type="button" onClick={onOpenPost2}>Читать →</button>
             </div>
           </div>
         </article>

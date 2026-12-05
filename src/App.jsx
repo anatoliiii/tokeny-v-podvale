@@ -7,6 +7,7 @@ import Posts from './components/Posts.jsx'
 import Subscribe from './components/Subscribe.jsx'
 import Article from './components/Article.jsx'
 import ArticleQwen4 from './components/ArticleQwen4.jsx'
+import ArticleMetavibecoding from './components/ArticleMetavibecoding.jsx'
 import Glossary from './components/Glossary.jsx'
 import Footer from './components/Footer.jsx'
 
@@ -55,6 +56,16 @@ export default function App() {
     )
   }
 
+  if (view === 'post3') {
+    return (
+      <>
+        <TopBar onNav={goHome} onGlossary={openGlossary} />
+        <ArticleMetavibecoding onBack={() => goHome('#posts')} onGlossary={openGlossary} />
+        <Footer />
+      </>
+    )
+  }
+
   if (view === 'glossary') {
     return (
       <>
@@ -71,7 +82,7 @@ export default function App() {
       <Hero onOpenPost={() => openPost('post1')} />
       <Lab />
       <About />
-      <Posts onOpenPost={() => openPost('post1')} onOpenPost2={() => openPost('post2')} />
+      <Posts onOpenPost={() => openPost('post1')} onOpenPost2={() => openPost('post2')} onOpenPost3={() => openPost('post3')} />
       <Subscribe />
       <Footer />
     </>

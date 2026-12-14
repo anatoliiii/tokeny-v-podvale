@@ -31,6 +31,14 @@ export const PUBLISHED_POST_3 = {
   statusLabel: 'опубликовано · 5 дек 2026',
 }
 
+export const PUBLISHED_POST_4 = {
+  title: 'DeepSeek подменил модель под моим API. Весов не дал',
+  desc: '14 декабря вышел чекпойнт DeepSeek-V4.1-Flash-1214: веб, приложение и API перевели на него в тот же день, имя deepseek-flash и цены прежние. Агентные цифры вендора, хроника чекпойнтов, 510 ГБ весов против 8 ГБ RX 6600 и честное признание: сам чекпойнт ещё не тестировал.',
+  rubric: 'agenty',
+  rubricLabel: 'Агенты и Rust',
+  statusLabel: 'опубликовано · 14 дек 2026',
+}
+
 export const POSTS = [
   {
     title: '35B MoE на одной RX 6600 8 GB: 23–43 tok/s — это много или мало?',

@@ -13,7 +13,7 @@ export default function Subscribe() {
     }
     setMsg({
       kind: 'ok',
-      text: '$ note: подписка ещё не подключена — рассылка и канал откроются в ближайшее время. Адрес никуда не отправлен.',
+      text: '$ note: email-рассылка ещё не подключена — анонсы пока в Telegram-канале t.me/mozgolika_pix. Адрес никуда не отправлен.',
     })
   }
 
@@ -51,10 +51,10 @@ export default function Subscribe() {
             <span className="name">Habr</span>
             <span className="role">полные версии статей <span className="st">[к первому посту]</span></span>
           </div>
-          <div className="channel">
+          <a className="channel" href="https://t.me/mozgolika_pix" target="_blank" rel="noopener noreferrer">
             <span className="name">Telegram</span>
-            <span className="role">анонсы и заметки <span className="st">[в подготовке]</span></span>
-          </div>
+            <span className="role">анонсы и заметки <span className="st">[t.me/mozgolika_pix]</span></span>
+          </a>
           <a className="channel" href="https://github.com/anatoliiii" target="_blank" rel="noopener noreferrer">
             <span className="name">GitHub</span>
             <span className="role">код и скрипты замеров <span className="st">[в подготовке]</span></span>
